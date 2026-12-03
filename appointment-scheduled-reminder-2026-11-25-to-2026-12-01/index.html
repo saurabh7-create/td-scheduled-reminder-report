@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appointment Scheduled Reminder - Lead source breakup · 25 Nov - 1 Dec 2026</title>
+<style>
+  :root { color-scheme: light; --ink:#182230; --muted:#667085; --line:#e4e7ec; --blue:#175cd3; --pale:#eff8ff; }
+  * { box-sizing:border-box }
+  body { margin:0; background:#f7f9fc; color:var(--ink); font:15px/1.5 "Segoe UI",Arial,sans-serif }
+  main { max-width:980px; margin:36px auto; padding:0 22px }
+  header { background:#123a63; color:white; padding:28px 32px; border-radius:14px; }
+  h1 { margin:0 0 8px; font-size:27px; line-height:1.25 }
+  header p { margin:0; color:#d9e8f7 }
+  section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-top:18px; box-shadow:0 1px 2px #1018280d }
+  h2 { font-size:18px; margin:0 0 14px }
+  .metric { display:flex; gap:16px; flex-wrap:wrap }
+  .tile { min-width:180px; background:var(--pale); border-radius:10px; padding:14px 18px }
+  .tile strong { display:block; font-size:26px; color:var(--blue) }
+  .tile span,.note { color:var(--muted); font-size:13px }
+  table { border-collapse:collapse; width:100%; text-align:left }
+  th,td { border-bottom:1px solid var(--line); padding:11px 12px }
+  th { background:#f9fafb; color:#344054; font-size:13px }
+  td.num,th.num { text-align:right; font-variant-numeric:tabular-nums }
+  tr:last-child td { border-bottom:0 }
+  .bar { height:8px; background:#eaf2ff; border-radius:5px; margin-top:6px; overflow:hidden }
+  .bar i { display:block; width:100%; height:100%; background:#2e90fa }
+  .callout { border-left:4px solid #2e90fa; background:#f5faff; padding:12px 15px; border-radius:4px; color:#344054 }
+  code { background:#f2f4f7; padding:2px 5px; border-radius:4px; overflow-wrap:anywhere }
+  footer { color:var(--muted); font-size:12px; padding:18px 4px }
+  @media(max-width:600px){main{margin:18px auto;padding:0 12px}header{padding:22px}section{padding:17px}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Appointment Scheduled Reminder</h1>
+    <p>Reminder calling funnel · 25 Nov–1 Dec 2026 · UAE dates</p>
+  </header>
+  <section>
+    <h2>Day-wise reminder calling funnel</h2>
+    <p class="note">Appointments are assigned to the UAE booking date. Later funnel stages are counted once per appointment, matched through Auto LMS <code>APPOINTMENT_ID</code>.</p>
+    <table>
+      <thead><tr><th>UAE Booking Date</th><th class="num">Appointments</th><th class="num">Eligible*</th><th class="num">Lead Pushed</th><th class="num">Dialed</th><th class="num">Connected</th></tr></thead>
+      <tbody>
+        <tr><td>25 Nov 2026</td><td class="num">134</td><td class="num">86</td><td class="num">73</td><td class="num">73</td><td class="num">51</td></tr>
+        <tr><td>26 Nov 2026</td><td class="num">159</td><td class="num">103</td><td class="num">93</td><td class="num">93</td><td class="num">66</td></tr>
+        <tr><td>27 Nov 2026</td><td class="num">133</td><td class="num">81</td><td class="num">74</td><td class="num">74</td><td class="num">56</td></tr>
+        <tr><td>28 Nov 2026</td><td class="num">146</td><td class="num">82</td><td class="num">78</td><td class="num">78</td><td class="num">60</td></tr>
+        <tr><td>29 Nov 2026</td><td class="num">154</td><td class="num">85</td><td class="num">79</td><td class="num">79</td><td class="num">61</td></tr>
+        <tr><td>30 Nov 2026</td><td class="num">147</td><td class="num">76</td><td class="num">63</td><td class="num">63</td><td class="num">50</td></tr>
+        <tr><td>1 Dec 2026</td><td class="num">159</td><td class="num">81</td><td class="num">75</td><td class="num">74</td><td class="num">57</td></tr>
+        <tr><th>Total</th><th class="num">1,032</th><th class="num">594</th><th class="num">535</th><th class="num">534</th><th class="num">401</th></tr>
+      </tbody>
+    </table>
+    <p class="note">*Under the supplied live rules, eligible appointments are Walk-ins only; Home Inspections are excluded, and DNCR is not an exclusion because its toggle is OFF. The 594 eligible figure is the distinct Walk-in appointments matched to a non-deleted Auto LMS reminder lead. “Dialed” means at least one non-deleted LMS lead interaction exists; “Connected” means at least one interaction has <code>SUB_DISPOSITION = Connected</code>. Counts are distinct appointments, not call attempts. Daily dates are deduplicated at appointment ID.</p>
+  </section>
+  <section>
+    <h2>Validation and source</h2>
+    <p class="callout">The legacy CC call table omitted post-migration records. Auto LMS contains this reminder lead type from 5 Nov through 1 Dec 2026. Funnel stages are matched to seller appointments using Auto LMS <code>APPOINTMENT_ID</code>; soft-deleted leads and interactions are excluded.</p>
+  </section>
+  <section>
+    <h2>RCA: appointments without a reminder lead (live rules)</h2>
+    <p>Using unique appointment IDs for 25 Nov–1 Dec, the cohort has 1,032 appointments: 849 Walk-ins and 183 Home Inspections. There are 594 Walk-ins with leads, 255 Walk-ins without leads, 1 Home Inspection with a lead, and 182 Home Inspections without leads. Thus 437 appointments have no reminder lead. DNCR is OFF and is not used as an exclusion reason.</p>
+    <table>
+      <thead><tr><th>Live-rule cohort result</th><th class="num">Appointments</th><th class="num">Interpretation</th></tr></thead>
+      <tbody>
+        <tr><td>Home Inspections with no reminder lead</td><td class="num">182</td><td>Correctly excluded by Rule 1</td></tr>
+        <tr><td>Home Inspections with a reminder lead</td><td class="num">1</td><td>Rule 1 exception — should be zero</td></tr>
+        <tr><td>Walk-ins with a reminder lead</td><td class="num">594</td><td>Eligible cohort under Rule 2</td></tr>
+        <tr><td>Walk-ins with no reminder lead</td><td class="num">255</td><td>Missing expected reminder lead; investigate scheduler/input</td></tr>
+        <tr><td>Total appointments without a reminder lead</td><td class="num">437</td><td>255 Walk-ins + 182 Home Inspections</td></tr>
+      </tbody>
+    </table>
+    <p class="note">DNCR has intentionally been removed from the exclusion RCA. Under Rule 1, the 182 Home Inspections without leads are correctly excluded, but the 1 Home Inspection that has a lead is a failure. The remaining 255 unmatched Walk-ins should be covered by Rule 2; their absence is a rule-execution gap pending scheduler skip/input logs. Previous counts were revised because appointment rows had been counted more than once in the day-wise cohort.</p>
+  </section>
+  <section>
+    <h2>New Rules Validation - Pass / Fail</h2>
+    <p class="callout"><strong>Key clarification:</strong> The earlier odd/even validation used the last digit of <code>APPOINTMENTID</code>. It did not validate customer-mobile parity. The 444/405 split below is superseded for cohort timing analysis. Warehouse records do not expose a campaign-specific live parity-key setting, so production configuration still needs confirmation.</p>
+    <p>Timing uses the slot start from <code>BOOKINGDETAIL</code>, converted from Asia/Dubai to UTC, and the LMS interaction creation timestamp. A call is treated as on-time when an interaction falls within ±30 minutes of the target offset. Odd/even cohort is determined from the final digit of the appointment ID.</p>
+    <table>
+      <thead><tr><th>Rule</th><th>Validation</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Rule 1 — No calls on Home Inspections</td><td>183 Home Inspections in cohort: 182 had no reminder lead; 1 had a reminder lead.</td><td><strong>FAIL</strong> — one Home Inspection was included.</td></tr>
+        <tr><td>Prior Cohort 1 — Odd Appointment IDs</td><td>Earlier report split by <code>APPOINTMENTID</code>; this is not a customer-mobile validation.</td><td><strong>SUPERSEDED</strong></td></tr>
+        <tr><td>Prior Cohort 2 — Even Appointment IDs</td><td>Earlier report split by <code>APPOINTMENTID</code>; this is not a customer-mobile validation.</td><td><strong>SUPERSEDED</strong></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Do not use the previous 444/405 Appointment-ID split to judge production odd/even timing. The mobile-based validation below uses the requested 20 Nov–2 Dec scheduled-date window.</p>
+  </section>
+    <section><h2>Data-quality correction: parity key</h2><p class="callout"><strong>Parity results require recalculation.</strong> The field previously treated as a mobile, <code>UAE_ETL_SO.CUSTOMER_CONTACT</code>, contains a 19-digit customer/contact key in inspected records. The dialable mobile is available in Auto LMS <code>DATA:requestMeta.customerPhone</code> when a lead exists. Thus the Odd/Even totals, reverse check, and cohort timing summaries based on <code>CUSTOMER_CONTACT</code> are not validated mobile-parity results. Call samples below use the actual mobile value. No-lead cases have no mobile payload, so their true parity cannot be established without a contact-to-mobile mapping.</p></section>
+<section>
+    <h2>Customer mobile parity validation — 20 Nov–2 Dec</h2>
+    <p>For this recheck, “odd/even customer” is calculated from the final digit of <code>CUSTOMER_CONTACT</code>. This is the appropriate customer-level interpretation of the rule supplied, but it is not independently confirmed as the live scheduler’s key: the campaign configuration available in the warehouse does not specify whether the scheduler splits on mobile or appointment ID.</p>
+    <p>Scope: Walk-in appointments with scheduled dates from 20 Nov through 2 Dec 2026, inclusive. Counts below are distinct customer mobile numbers; a customer with multiple appointments is counted once, and is considered on-time if at least one in-scope appointment had a call in the target window. Target window is ±30 minutes around slot minus 2 hours for odd phones or slot minus 18 hours for even phones.</p>
+    <table>
+      <thead><tr><th>Mobile cohort</th><th class="num">Customers in scope</th><th class="num">On-time call</th><th class="num">On time %</th><th class="num">No on-time call</th><th class="num">No on-time %</th></tr></thead>
+      <tbody>
+        <tr><td>Odd mobile — target 2 hours before slot</td><td class="num">807</td><td class="num">3</td><td class="num">0.37%</td><td class="num">804</td><td class="num">99.63%</td></tr>
+        <tr><td>Even mobile — target 18 hours before slot</td><td class="num">717</td><td class="num">6</td><td class="num">0.84%</td><td class="num">711</td><td class="num">99.16%</td></tr>
+      </tbody>
+    </table>
+    <h3>Why customers had no on-time call</h3>
+    <table>
+      <thead><tr><th>Customer-level stage outcome</th><th class="num">Odd customers</th><th class="num">% of 807</th><th class="num">Even customers</th><th class="num">% of 717</th></tr></thead>
+      <tbody>
+        <tr><td>No reminder lead created</td><td class="num">216</td><td class="num">26.77%</td><td class="num">193</td><td class="num">26.92%</td></tr>
+        <tr><td>Lead created but no push-log record</td><td class="num">46</td><td class="num">5.70%</td><td class="num">52</td><td class="num">7.25%</td></tr>
+        <tr><td>Pushed but no dial interaction</td><td class="num">7</td><td class="num">0.87%</td><td class="num">6</td><td class="num">0.84%</td></tr>
+        <tr><td>Dial interaction found, but none on time</td><td class="num">535</td><td class="num">66.30%</td><td class="num">460</td><td class="num">64.16%</td></tr>
+        <tr><td>On-time call</td><td class="num">3</td><td class="num">0.37%</td><td class="num">6</td><td class="num">0.84%</td></tr>
+        <tr><th>Total customers</th><th class="num">807</th><th class="num">100.00%</th><th class="num">717</th><th class="num">100.00%</th></tr>
+      </tbody>
+    </table>
+    <p class="note">Of the dialed-but-off-time customers, 399 odd and 328 even had at least one connected call; 136 odd and 132 even had no connected interaction. Among customers with an on-time call, 2 odd and 5 even had a connected interaction; 1 in each cohort had an on-time interaction that was not connected. Connection status does not change whether a dial occurred.</p>
+    <p class="note">The data confirms stage outcomes, not scheduler skip reasons. No scheduler decision/skip log was available to distinguish an intentional skip from campaign-input, processing, or queue-timing failures. “Lead created but no push-log record” is based on absence of a non-deleted <code>LEAD_PUSH_LOG</code> row; “no dial” means no non-deleted <code>LEAD_INTERACTION</code> row from 19 Nov through 3 Dec UTC. Appointment-ID parity and mobile parity differ for 1,429 of 1,576 Walk-in appointments in this date scope, so the key choice materially changes membership even though total odd/even counts are close.</p>
+  </section>
+  <section>
+    <h2>Reverse parity check</h2>
+    <p>The same mobile cohorts and ±30-minute window were checked with the mapping reversed: Odd = 18 hours before, Even = 2 hours before.</p>
+    <table>
+      <thead><tr><th>Mobile cohort</th><th>Original target</th><th class="num">Original on time</th><th>Reversed target</th><th class="num">Reverse on time</th><th class="num">Change</th></tr></thead>
+      <tbody>
+        <tr><td>Odd (807 customers)</td><td>2 hours</td><td class="num">3 (0.37%)</td><td>18 hours</td><td class="num">3 (0.37%)</td><td class="num">No change</td></tr>
+        <tr><td>Even (717 customers)</td><td>18 hours</td><td class="num">6 (0.84%)</td><td>2 hours</td><td class="num">2 (0.28%)</td><td class="num">−0.56 pp</td></tr>
+      </tbody>
+    </table>
+    <p class="note">The reversed mapping does not improve the overall match: total on-time customers fall from 9 to 5. This does not support a simple odd/even swap as the explanation for the low timing match. It still cannot prove the production scheduler’s configured key or mapping because that campaign setting is absent from the warehouse data.</p>
+  </section>
+  <section>
+    <h2>When off-time calls occurred</h2>
+    <p>For each customer with no on-time call, the timing distribution uses the first recorded interaction for each linked appointment, then the attempt closest to its target across that customer’s in-scope appointments. Deltas are measured from the target call time; “early” is before the target and “late” is after it. Customers with no dial are reported separately.</p>
+    <table>
+      <thead><tr><th>Closest first-dial timing vs target</th><th class="num">Odd customers</th><th class="num">% of 535 off-time dials</th><th class="num">Even customers</th><th class="num">% of 460 off-time dials</th></tr></thead>
+      <tbody>
+        <tr><td>30–60 min early</td><td class="num">3</td><td class="num">0.56%</td><td class="num">2</td><td class="num">0.43%</td></tr>
+        <tr><td>1–3 hours early</td><td class="num">0</td><td class="num">0.00%</td><td class="num">6</td><td class="num">1.30%</td></tr>
+        <tr><td>3–6 hours early</td><td class="num">0</td><td class="num">0.00%</td><td class="num">12</td><td class="num">2.61%</td></tr>
+        <tr><td>More than 6 hours early</td><td class="num">174</td><td class="num">32.52%</td><td class="num">80</td><td class="num">17.39%</td></tr>
+        <tr><td>31 min–2 hours late</td><td class="num">29</td><td class="num">5.42%</td><td class="num">5</td><td class="num">1.09%</td></tr>
+        <tr><td>2–4 hours late</td><td class="num">0</td><td class="num">0.00%</td><td class="num">8</td><td class="num">1.74%</td></tr>
+        <tr><td>4–6 hours late</td><td class="num">0</td><td class="num">0.00%</td><td class="num">25</td><td class="num">5.43%</td></tr>
+        <tr><td>More than 6 hours late, before slot</td><td class="num">0</td><td class="num">0.00%</td><td class="num">41</td><td class="num">8.91%</td></tr>
+        <tr><td>After the scheduled slot</td><td class="num">329</td><td class="num">61.50%</td><td class="num">281</td><td class="num">61.09%</td></tr>
+        <tr><th>Total customers with an off-time dial</th><th class="num">535</th><th class="num">100.00%</th><th class="num">460</th><th class="num">100.00%</th></tr>
+        <tr><td>No recorded dial interaction (separate; not in dial-time distribution)</td><td class="num">269</td><td class="num">33.46% of 804 no-on-time</td><td class="num">251</td><td class="num">35.30% of 711 no-on-time</td></tr>
+      </tbody>
+    </table>
+    <p class="note">There is no single 5–6-hour-late pattern. The largest group was called after its scheduled slot (329 odd, 281 even); many other calls were more than 6 hours early relative to target (174 odd, 80 even). This shows broad timing dispersion plus calls after the appointment, rather than one consistent delay. The table uses the closest first attempt for customers with multiple appointments, so it is a customer-level distribution, not a count of every call attempt.</p>
+  </section>
+  <section>
+    <h2>No-lead case review</h2>
+    <p>These are the 216 odd and 193 even mobile customers with no matching non-deleted reminder lead for any in-scope Walk-in appointment. The appointment data gives some observable states, but it does not carry the workflow’s per-record skip reason.</p>
+    <table>
+      <thead><tr><th>Observed attribute among no-lead customers</th><th class="num">Odd (216)</th><th class="num">Even (193)</th><th class="num">Total (409)</th></tr></thead>
+      <tbody>
+        <tr><td>Booking detail marks appointment cancelled</td><td class="num">50</td><td class="num">48</td><td class="num">98</td></tr>
+        <tr><td>Seller cancellation flag = 1</td><td class="num">1</td><td class="num">0</td><td class="num">1</td></tr>
+        <tr><td>Latest appointment status = CONFIRMED</td><td class="num">135</td><td class="num">137</td><td class="num">272</td></tr>
+        <tr><td>Latest appointment status = INSPECTION_DONE</td><td class="num">81</td><td class="num">56</td><td class="num">137</td></tr>
+        <tr><td>Customer contact missing</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><td>Slot date/time missing in booking detail</td><td class="num">1</td><td class="num">0</td><td class="num">1</td></tr>
+        <tr><td>Customers with two in-scope appointment records</td><td class="num">7</td><td class="num">4</td><td class="num">11</td></tr>
+      </tbody>
+    </table>
+    <p class="note">The cancellation fields overlap: 98 customers have booking-detail cancellation=true and one additional customer has seller-cancellation flag=1, for 99 with a cancellation indicator. This may explain why those reminders were not generated, but no scheduler log confirms that this was the actual filter decision. The other 310 customers have no cancellation indicator; 182 have latest status CONFIRMED and 128 have INSPECTION_DONE. Customer contact was present for all; one odd customer had missing slot date/time in booking detail. Only 11 no-lead customers had two in-scope appointment records, and the appointment table exposes no workflow duplicate flag. The remaining no-lead cases are therefore not explained by these source fields; confirming whether they were filtered, skipped, duplicated in workflow input, or missed during processing requires the Auto LMS scheduler evaluation/skip log and source input snapshot.</p>
+  </section>
+  <section>
+    <h2>Appointment Confirmation toggle: connected calls</h2>
+    <p>Denominator: <strong>401 distinct appointments with at least one connected call</strong> in the booking-date cohort. The latest CRM disposition per connected appointment was used to avoid counting repeat interactions more than once.</p>
+    <table>
+      <thead><tr><th>CRM option / recorded outcome</th><th class="num">Appointments</th><th class="num">% of 401 connected</th></tr></thead>
+      <tbody>
+        <tr><td>Confirm <span class="note">(Appointment Confirmed)</span></td><td class="num">141</td><td class="num">35.16%</td></tr>
+        <tr><td>Reschedule <span class="note">(Appointment rescheduled)</span></td><td class="num">52</td><td class="num">12.97%</td></tr>
+        <tr><td>Cancel <span class="note">(Appointment cancelled)</span></td><td class="num">39</td><td class="num">9.73%</td></tr>
+        <tr><td>Not Connect <span class="note">(latest CRM sub-disposition: Not connected)</span></td><td class="num">49</td><td class="num">12.22%</td></tr>
+        <tr><td>Other recorded CRM outcomes <span class="note">(Callback, Appointment passed, call disconnected - CX interested, Language Barrier, Do Not Disturb, Non Seller Query)</span></td><td class="num">83</td><td class="num">20.70%</td></tr>
+        <tr><td>No CRM disposition found</td><td class="num">37</td><td class="num">9.23%</td></tr>
+        <tr><th>Total connected appointments</th><th class="num">401</th><th class="num">100.00%</th></tr>
+      </tbody>
+    </table>
+    <p class="note">The four requested toggle choices account for 281 of the 401 connected appointments (70.07%). The remaining 120 have either another CRM outcome or no disposition row. “Not Connect” is shown as an agent-selected outcome if recorded, even though this appointment is in the connected-call denominator; the call connection flag and the appointment toggle are distinct fields.</p>
+  </section>
+    <section>
+    <h2>Sample customer records for manual validation</h2>
+    <p class="callout"><strong>Parity key correction:</strong> In the appointment extract, <code>CUSTOMER_CONTACT</code> contains a 19-digit customer/contact key, not the dialable mobile number. For call samples below, the actual mobile and Odd/Even are taken from Auto LMS <code>DATA:requestMeta.customerPhone</code>. The prior aggregate “mobile parity” counts and reverse-parity results above used the 19-digit key and should be treated as invalid pending recalculation. For no-lead cases, Auto LMS has no payload/mobile; those samples are shown without an Odd/Even label and include the source contact key for lookup.</p>
+    <p class="note">Scope: Hub / Walk-in appointments scheduled 20 Nov–2 Dec 2026. Appointment and call times are UAE local time. First call is the earliest non-deleted reminder-lead interaction linked to the appointment. “Appointment ID” is the identifier used by the reminder lead.</p>
+    <details><summary><strong>1. First call after the appointment slot — 5 samples per actual mobile cohort</strong></summary>
+      <h3>Odd mobile cohort</h3><table><thead><tr><th>Appointment ID</th><th>Mobile number</th><th>Slot date/time (UAE)</th><th>First call time (UAE)</th><th>Reminder lead created?</th></tr></thead><tbody>
+        <tr><td>9718474811</td><td>507027851</td><td>20 Nov 2026 10:00</td><td>20 Nov 2026 10:21</td><td>Yes</td></tr><tr><td>9718120815</td><td>503816285</td><td>20 Nov 2026 12:00</td><td>20 Nov 2026 12:24</td><td>Yes</td></tr><tr><td>9718475122</td><td>508049775</td><td>20 Nov 2026 14:00</td><td>20 Nov 2026 14:11</td><td>Yes</td></tr><tr><td>9718455358</td><td>501226839</td><td>21 Nov 2026 09:00</td><td>21 Nov 2026 11:28</td><td>Yes</td></tr><tr><td>9718475605</td><td>507751471</td><td>21 Nov 2026 09:00</td><td>21 Nov 2026 12:11</td><td>Yes</td></tr>
+      </tbody></table>
+      <h3>Even mobile cohort</h3><table><thead><tr><th>Appointment ID</th><th>Mobile number</th><th>Slot date/time (UAE)</th><th>First call time (UAE)</th><th>Reminder lead created?</th></tr></thead><tbody>
+        <tr><td>9718476840</td><td>507235456</td><td>23 Nov 2026 13:00</td><td>25 Nov 2026 13:07</td><td>Yes</td></tr><tr><td>9718476402</td><td>503309356</td><td>24 Nov 2026 11:00</td><td>24 Nov 2026 11:20</td><td>Yes</td></tr><tr><td>9718477179</td><td>589913214</td><td>24 Nov 2026 11:00</td><td>24 Nov 2026 11:30</td><td>Yes</td></tr><tr><td>9718458589</td><td>505324982</td><td>24 Nov 2026 18:00</td><td>25 Nov 2026 13:59</td><td>Yes</td></tr><tr><td>9718464772</td><td>569938520</td><td>26 Nov 2026 14:00</td><td>27 Nov 2026 09:38</td><td>Yes</td></tr>
+      </tbody></table>
+    </details>
+    <details><summary><strong>2. First call more than 6 hours before target — 5 samples per actual mobile cohort</strong></summary><p class="note">Target is slot minus 2 hours for Odd mobile and slot minus 18 hours for Even mobile. First call is over 6 hours earlier than target in each row. Parity uses actual mobile from the lead payload.</p>
+      <h3>Odd mobile cohort</h3><table><thead><tr><th>Appointment ID</th><th>Mobile number</th><th>Slot date/time (UAE)</th><th>First call time (UAE)</th><th>Reminder lead created?</th></tr></thead><tbody>
+        <tr><td>9716605655</td><td>508214121</td><td>20 Nov 2026 13:00</td><td>19 Nov 2026 16:05</td><td>Yes</td></tr><tr><td>9718474274</td><td>554997631</td><td>20 Nov 2026 14:00</td><td>19 Nov 2026 12:37</td><td>Yes</td></tr><tr><td>9718470319</td><td>504585197</td><td>21 Nov 2026 12:00</td><td>20 Nov 2026 10:02</td><td>Yes</td></tr><tr><td>9718474221</td><td>509838657</td><td>21 Nov 2026 15:00</td><td>19 Nov 2026 09:49</td><td>Yes</td></tr><tr><td>9718472885</td><td>566605245</td><td>21 Nov 2026 16:00</td><td>19 Nov 2026 11:03</td><td>Yes</td></tr>
+      </tbody></table>
+      <h3>Even mobile cohort</h3><table><thead><tr><th>Appointment ID</th><th>Mobile number</th><th>Slot date/time (UAE)</th><th>First call time (UAE)</th><th>Reminder lead created?</th></tr></thead><tbody>
+        <tr><td>9718472866</td><td>509463644</td><td>20 Nov 2026 16:00</td><td>19 Nov 2026 11:17</td><td>Yes</td></tr><tr><td>9718474574</td><td>564858464</td><td>20 Nov 2026 16:00</td><td>19 Nov 2026 13:45</td><td>Yes</td></tr><tr><td>9718474308</td><td>552458740</td><td>20 Nov 2026 17:00</td><td>19 Nov 2026 11:18</td><td>Yes</td></tr><tr><td>9718474524</td><td>503444426</td><td>20 Nov 2026 17:00</td><td>19 Nov 2026 11:49</td><td>Yes</td></tr><tr><td>9718473609</td><td>506741500</td><td>20 Nov 2026 19:00</td><td>19 Nov 2026 14:53</td><td>Yes</td></tr>
+      </tbody></table>
+    </details>
+    <details><summary><strong>3. Booking-detail cancellation marked, no reminder lead — 10 samples</strong></summary><p class="note">Each row has <code>BOOKINGDETAIL.isCancelAppointment = true</code> and no non-deleted reminder lead for the appointment. No call time applies. The contact key is not a mobile. Actual mobile and true parity are absent for no-lead cases in the connected sources.</p>
+      <table><thead><tr><th>Appointment ID</th><th>Source contact key (not mobile)</th><th>Mobile number</th><th>Slot date/time (UAE)</th><th>First call time (UAE)</th><th>Reminder lead created?</th></tr></thead><tbody>
+        <tr><td>9718475685</td><td>11041718681858280711</td><td>Unavailable in source</td><td>20 Nov 2026 17:00</td><td>Not recorded</td><td>No</td></tr><tr><td>9718416849</td><td>5736126625228713405</td><td>Unavailable in source</td><td>21 Nov 2026 13:00</td><td>Not recorded</td><td>No</td></tr><tr><td>9718475240</td><td>13934784699264606503</td><td>Unavailable in source</td><td>21 Nov 2026 16:00</td><td>Not recorded</td><td>No</td></tr><tr><td>9718475780</td><td>7990564212196034597</td><td>Unavailable in source</td><td>21 Nov 2026 10:00</td><td>Not recorded</td><td>No</td></tr><tr><td>9718476112</td><td>12533031641669261867</td><td>Unavailable in source</td><td>21 Nov 2026 20:00</td><td>Not recorded</td><td>No</td></tr><tr><td>9718471336</td><td>18174993268963825150</td><td>Unavailable in source</td><td>20 Nov 2026 12:00</td><td>Not recorded</td><td>No</td></tr><tr><td>9718459976</td><td>6469833540228021650</td><td>Unavailable in source</td><td>21 Nov 2026 15:00</td><td>Not recorded</td><td>No</td></tr><tr><td>9718475765</td><td>7123422391520224314</td><td>Unavailable in source</td><td>21 Nov 2026 11:00</td><td>Not recorded</td><td>No</td></tr><tr><td>9718476110</td><td>17331808356552968722</td><td>Unavailable in source</td><td>21 Nov 2026 16:00</td><td>Not recorded</td><td>No</td></tr><tr><td>9718476645</td><td>9210397232801265508</td><td>Unavailable in source</td><td>22 Nov 2026 17:00</td><td>Not recorded</td><td>No</td></tr>
+      </tbody></table>
+    </details>
+    <p class="note">A contact-to-mobile mapping is needed to provide mobiles or correct parity assignment for the no-lead population. The workflow skip reason still requires the scheduler evaluation/skip log.</p>
+  </section>
+  <footer>Prepared from the connected Snowflake query results. Lead source contribution is omitted from this dashboard.</footer>
+</main>
+</body>
+</html>
+
+
+
+
+
