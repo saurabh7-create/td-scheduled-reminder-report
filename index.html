@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TD Scheduled Reminder | Calls to Hub Turn-up</title>
+<style>
+:root { --ink:#172b3d; --muted:#62778a; --bg:#f3f7f8; --card:#fff; --line:#dce7eb; --teal:#0a817a; --navy:#173e55; --gold:#efb348; --blue:#4778b8; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif; }
+header { background:linear-gradient(120deg,#12384e,#166b71); color:#fff; padding:30px max(22px,calc((100vw - 1260px)/2)); }
+header .eyebrow { color:#a8dbd9; text-transform:uppercase; letter-spacing:.14em; font-size:11px; font-weight:750; }
+h1 { font-size:clamp(25px,3vw,36px); line-height:1.15; margin:8px 0 9px; letter-spacing:-.035em; }
+header p { margin:0; color:#d5e6ea; max-width:800px; }
+.wrap { max-width:1304px; margin:auto; padding:24px 22px 60px; }
+.filterbar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; background:#fff; border:1px solid var(--line); border-radius:12px; padding:13px 16px; box-shadow:0 5px 18px #173e5508; }
+.filterbar label { color:var(--navy); font-weight:750; }
+.filterbar select { min-width:150px; height:38px; border:1px solid #b9ccd3; border-radius:8px; padding:6px 10px; background:#fff; color:var(--ink); font:inherit; cursor:pointer; }
+.filterbar .sub { margin:0 0 0 auto; }
+.panel { background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:0 5px 18px #173e5508; }
+.panel { margin-top:20px; padding:20px; }
+.section-head { display:flex; align-items:end; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:13px; }
+h2 { font-size:20px; letter-spacing:-.025em; margin:0; }
+.sub { color:var(--muted); margin:4px 0 0; font-size:12px; }
+.tag { background:#e6f3f1; color:#087c74; border-radius:999px; padding:5px 10px; font-size:11px; font-weight:750; }
+.table-wrap { overflow:auto; border:1px solid var(--line); border-radius:10px; max-height:570px; }
+table { width:100%; border-collapse:collapse; min-width:690px; }
+thead th { position:sticky; top:0; z-index:2; background:#eaf2f4; color:#3d5969; font-size:11px; text-transform:uppercase; letter-spacing:.045em; }
+th,td { border-bottom:1px solid #eaf0f2; padding:10px 11px; text-align:right; white-space:nowrap; }
+th:first-child,td:first-child { text-align:left; } tbody th { font-weight:650; }
+tbody tr:hover { background:#f6faf9; }
+tbody tr:last-child th,tbody tr:last-child td { border-bottom:0; }
+tfoot th,tfoot td { background:#eaf2f4; color:var(--navy); font-weight:800; border-top:2px solid #c7dbe0; border-bottom:0; }
+@media(max-width:800px) { .wrap { padding:18px 12px 40px; } header { padding:25px 18px; } }
+@media print { body { background:#fff; } header { background:#fff; color:var(--ink); padding:10px 0; } .wrap { padding:0; } .panel { box-shadow:none; break-inside:avoid; } .table-wrap { max-height:none; overflow:visible; } }
+</style>
+</head>
+<body>
+<header><div class="eyebrow">Cars24 · Calling operations</div><h1>TD Scheduled Reminder</h1><p>Connected calls → agent confirmation → actual hub check-in. Calls from 1 July 2026 through 2 December 2026, grouped by Dubai local call date.</p></header>
+<main class="wrap">
+<div class="filterbar"><label for="grain">View by</label><select id="grain" aria-label="Reporting period"><option value="day">Day</option><option value="week" selected>Week</option><option value="month">Month</option></select><p class="sub" id="periodNote"></p></div>
+<p class="sub">Both tables use connected-call periods in Dubai local time. Weeks start Monday. Turn-up means a later DA Panel hub check-in linked to the same booking.</p>
+<section class="panel" id="confirmed"><div class="section-head"><div><h2>TD Confirmed</h2><p class="sub">Disposition = TD Confirmed and Sub-Disposition = TD Confirmed.</p></div><span class="tag" id="confirmedCount"></span></div><div class="table-wrap"><table><thead><tr><th class="periodHead">Week</th><th>Total Connected</th><th>Total TD Confirmed</th><th>Actual Turn-up of Confirmed</th><th>Turn-up % of Confirmed</th></tr></thead><tbody id="confirmedBody"></tbody><tfoot id="confirmedFoot"></tfoot></table></div></section>
+<section class="panel" id="rescheduled"><div class="section-head"><div><h2>TD Rescheduled</h2><p class="sub">Disposition = TD Confirmed and Sub-Disposition = TD Rescheduled.</p></div><span class="tag" id="rescheduledCount"></span></div><div class="table-wrap"><table><thead><tr><th class="periodHead">Week</th><th>Total Connected</th><th>Total TD Rescheduled</th><th>Actual Turn-up of Rescheduled</th><th>Turn-up % of Rescheduled</th></tr></thead><tbody id="rescheduledBody"></tbody><tfoot id="rescheduledFoot"></tfoot></table></div></section>
+</main>
+<script id="summary-data" type="application/json">{"day":[["2026-07-01","2026-07-01",52,37,23,1,0],["2026-07-02","2026-07-02",62,35,17,1,0],["2026-07-03","2026-07-03",118,69,38,0,0],["2026-07-04","2026-07-04",138,79,49,0,0],["2026-07-05","2026-07-05",97,52,30,2,0],["2026-07-06","2026-07-06",70,38,25,1,0],["2026-07-07","2026-07-07",63,36,19,0,0],["2026-07-08","2026-07-08",64,42,27,3,1],["2026-07-09","2026-07-09",56,31,12,2,0],["2026-07-10","2026-07-10",137,80,48,1,0],["2026-07-11","2026-07-11",150,95,54,0,0],["2026-07-12","2026-07-12",95,53,29,2,0],["2026-07-13","2026-07-13",72,42,24,1,0],["2026-07-14","2026-07-14",72,46,26,1,0],["2026-07-15","2026-07-15",80,39,21,1,0],["2026-07-16","2026-07-16",75,43,20,1,0],["2026-07-17","2026-07-17",137,90,46,0,0],["2026-07-18","2026-07-18",153,89,44,0,0],["2026-07-19","2026-07-19",117,57,37,1,0],["2026-07-20","2026-07-20",61,28,16,0,0],["2026-07-21","2026-07-21",57,28,15,0,0],["2026-07-22","2026-07-22",65,25,17,0,0],["2026-07-23","2026-07-23",57,37,20,0,0],["2026-07-24","2026-07-24",122,67,37,1,0],["2026-07-25","2026-07-25",146,91,47,1,0],["2026-07-26","2026-07-26",109,65,38,0,0],["2026-07-27","2026-07-27",86,46,27,0,0],["2026-07-28","2026-07-28",77,54,34,0,0],["2026-07-29","2026-07-29",65,38,17,2,1],["2026-07-30","2026-07-30",78,42,22,0,0],["2026-07-31","2026-07-31",98,69,35,0,0],["2026-08-01","2026-08-01",125,77,29,0,0],["2026-08-02","2026-08-02",85,59,34,0,0],["2026-08-03","2026-08-03",80,49,19,1,0],["2026-08-04","2026-08-04",82,53,26,0,0],["2026-08-05","2026-08-05",92,54,28,0,0],["2026-08-06","2026-08-06",67,38,21,1,0],["2026-08-07","2026-08-07",117,74,49,1,0],["2026-08-08","2026-08-08",170,105,42,2,0],["2026-08-09","2026-08-09",145,84,46,0,0],["2026-08-10","2026-08-10",96,55,28,1,0],["2026-08-11","2026-08-11",65,32,18,2,1],["2026-08-12","2026-08-12",109,60,32,1,0],["2026-08-13","2026-08-13",105,60,31,1,0],["2026-08-14","2026-08-14",179,94,49,2,0],["2026-08-15","2026-08-15",174,97,52,0,0],["2026-08-16","2026-08-16",141,91,52,0,0],["2026-08-17","2026-08-17",102,58,32,0,0],["2026-08-18","2026-08-18",91,54,29,2,0],["2026-08-19","2026-08-19",98,52,30,8,2],["2026-08-20","2026-08-20",83,51,24,0,0],["2026-08-21","2026-08-21",128,75,40,0,0],["2026-08-22","2026-08-22",196,122,65,0,0],["2026-08-23","2026-08-23",124,78,40,0,0],["2026-08-24","2026-08-24",87,50,27,1,0],["2026-08-25","2026-08-25",91,50,21,1,0],["2026-08-26","2026-08-26",115,68,42,2,0],["2026-08-27","2026-08-27",164,86,55,2,1],["2026-08-28","2026-08-28",188,99,51,3,0],["2026-08-29","2026-08-29",191,104,61,0,0],["2026-08-30","2026-08-30",114,67,45,1,1],["2026-08-31","2026-08-31",101,51,26,0,0],["2026-09-01","2026-09-01",102,56,34,3,0],["2026-09-02","2026-09-02",105,53,29,3,0],["2026-09-03","2026-09-03",103,53,25,5,2],["2026-09-04","2026-09-04",152,90,49,0,0],["2026-09-05","2026-09-05",207,128,61,0,0],["2026-09-06","2026-09-06",156,109,55,2,0],["2026-09-07","2026-09-07",116,68,36,1,0],["2026-09-08","2026-09-08",110,66,36,2,0],["2026-09-09","2026-09-09",112,75,29,4,2],["2026-09-10","2026-09-10",100,55,25,3,0],["2026-09-11","2026-09-11",163,105,49,5,2],["2026-09-12","2026-09-12",221,130,70,2,0],["2026-09-13","2026-09-13",128,84,35,0,0],["2026-09-14","2026-09-14",100,64,34,0,0],["2026-09-15","2026-09-15",132,62,27,3,0],["2026-09-16","2026-09-16",92,55,33,5,1],["2026-09-17","2026-09-17",19,12,3,0,0],["2026-09-18","2026-09-18",141,77,41,5,3],["2026-09-19","2026-09-19",238,138,67,7,1],["2026-09-20","2026-09-20",158,104,53,5,4],["2026-09-21","2026-09-21",118,71,35,6,3],["2026-09-22","2026-09-22",86,43,24,4,0],["2026-09-23","2026-09-23",99,57,25,9,3],["2026-09-24","2026-09-24",98,46,21,6,2],["2026-09-25","2026-09-25",227,131,63,7,0],["2026-09-26","2026-09-26",217,133,70,9,4],["2026-09-27","2026-09-27",160,86,47,10,5],["2026-09-28","2026-09-28",106,46,28,12,5],["2026-09-29","2026-09-29",99,53,26,5,0],["2026-09-30","2026-09-30",104,46,32,11,4],["2026-10-01","2026-10-01",107,60,32,7,3],["2026-10-02","2026-10-02",215,120,56,6,4],["2026-10-03","2026-10-03",182,117,64,6,5],["2026-10-04","2026-10-04",168,91,47,3,1],["2026-10-05","2026-10-05",117,53,33,7,0],["2026-10-06","2026-10-06",128,68,35,9,3],["2026-10-07","2026-10-07",94,41,20,4,2],["2026-10-08","2026-10-08",119,56,30,9,5],["2026-10-09","2026-10-09",159,87,51,6,2],["2026-10-10","2026-10-10",229,138,76,3,0],["2026-10-11","2026-10-11",127,71,45,1,0],["2026-10-12","2026-10-12",112,67,36,4,0],["2026-10-13","2026-10-13",102,51,35,8,3],["2026-10-14","2026-10-14",26,13,10,6,1],["2026-10-15","2026-10-15",12,4,3,2,0],["2026-10-16","2026-10-16",32,17,9,4,1],["2026-10-17","2026-10-17",38,17,2,1,1],["2026-10-18","2026-10-18",19,6,3,1,0],["2026-10-19","2026-10-19",28,7,3,1,0],["2026-10-20","2026-10-20",25,7,2,3,1],["2026-10-21","2026-10-21",15,1,1,0,0],["2026-10-22","2026-10-22",24,7,0,3,0],["2026-10-23","2026-10-23",62,34,16,3,0],["2026-10-24","2026-10-24",45,14,7,4,1],["2026-10-25","2026-10-25",35,12,3,2,0],["2026-10-26","2026-10-26",40,11,4,0,0],["2026-10-27","2026-10-27",20,5,4,2,0],["2026-10-28","2026-10-28",15,5,1,2,1],["2026-10-29","2026-10-29",34,11,6,1,1],["2026-10-30","2026-10-30",69,27,9,7,2],["2026-10-31","2026-10-31",79,34,12,5,1],["2026-11-01","2026-11-01",48,18,9,1,0],["2026-11-02","2026-11-02",29,8,3,3,2],["2026-11-03","2026-11-03",35,15,6,1,0],["2026-11-04","2026-11-04",33,7,4,0,0],["2026-11-05","2026-11-05",29,9,2,1,0],["2026-11-06","2026-11-06",73,34,18,2,1],["2026-11-07","2026-11-07",85,29,12,2,1],["2026-11-08","2026-11-08",44,16,10,2,1],["2026-11-09","2026-11-09",39,9,3,4,0],["2026-11-10","2026-11-10",30,17,7,3,2],["2026-11-11","2026-11-11",21,7,3,4,2],["2026-11-12","2026-11-12",42,18,7,2,1],["2026-11-13","2026-11-13",84,29,13,16,5],["2026-11-14","2026-11-14",66,17,7,9,8],["2026-11-15","2026-11-15",42,17,9,0,0],["2026-11-16","2026-11-16",45,14,4,7,2],["2026-11-17","2026-11-17",37,9,4,3,2],["2026-11-18","2026-11-18",36,17,5,6,3],["2026-11-19","2026-11-19",50,17,8,7,2],["2026-11-20","2026-11-20",91,44,17,6,2],["2026-11-21","2026-11-21",80,32,16,10,2],["2026-11-22","2026-11-22",62,21,10,0,0],["2026-11-23","2026-11-23",64,22,12,1,0],["2026-11-24","2026-11-24",58,22,11,1,0],["2026-11-25","2026-11-25",36,11,5,0,0],["2026-11-26","2026-11-26",38,16,9,3,0],["2026-11-27","2026-11-27",71,38,17,0,0],["2026-11-28","2026-11-28",105,53,29,0,0],["2026-11-29","2026-11-29",81,33,12,4,0],["2026-11-30","2026-11-30",66,17,9,6,1],["2026-12-01","2026-12-01",56,25,13,3,0],["2026-12-02","2026-12-02",58,34,22,2,0]],"week":[["2026-06-29","2026-07-05",467,272,157,4,0],["2026-07-06","2026-07-12",635,375,214,9,1],["2026-07-13","2026-07-19",706,406,218,5,0],["2026-07-20","2026-07-26",617,341,190,2,0],["2026-07-27","2026-08-02",614,385,198,2,1],["2026-08-03","2026-08-09",753,457,231,5,0],["2026-08-10","2026-08-16",869,489,262,7,1],["2026-08-17","2026-08-23",822,490,260,10,2],["2026-08-24","2026-08-30",950,524,302,10,2],["2026-08-31","2026-09-06",926,540,279,13,2],["2026-09-07","2026-09-13",950,583,280,17,4],["2026-09-14","2026-09-20",880,512,258,25,9],["2026-09-21","2026-09-27",1005,567,285,51,17],["2026-09-28","2026-10-04",981,533,285,50,22],["2026-10-05","2026-10-11",973,514,290,39,12],["2026-10-12","2026-10-18",341,175,98,26,6],["2026-10-19","2026-10-25",234,82,32,16,2],["2026-10-26","2026-11-01",305,111,45,18,5],["2026-11-02","2026-11-08",328,118,55,11,5],["2026-11-09","2026-11-15",324,114,49,38,18],["2026-11-16","2026-11-22",401,154,64,39,13],["2026-11-23","2026-11-29",453,195,95,9,0],["2026-11-30","2026-12-06",180,76,44,11,1]],"month":[["2026-07-01","2026-07-31",2829,1643,914,22,2],["2026-08-01","2026-08-31",3705,2147,1144,32,5],["2026-09-01","2026-09-30",3969,2296,1162,134,41],["2026-10-01","2026-10-31",2477,1252,655,120,38],["2026-11-01","2026-11-30",1620,616,281,104,37],["2026-12-01","2026-12-31",114,59,35,5,0]]}</script>
+<script>
+(() => {
+  const data = JSON.parse(document.getElementById('summary-data').textContent);
+  const filter = document.getElementById('grain');
+  const fmt = n => Number(n).toLocaleString('en-US');
+  const pct = (n, d) => d ? (100 * n / d).toFixed(2) + '%' : '—';
+  const names = {day:'Day', week:'Week', month:'Month'};
+  function label(row, grain) {
+    if (grain === 'day') return row[0];
+    if (grain === 'week') return row[0] + ' – ' + row[1];
+    return new Date(row[0] + 'T00:00:00Z').toLocaleString('en-GB', {month:'long',year:'numeric',timeZone:'UTC'});
+  }
+  function addRow(parent, values, footer=false) {
+    const tr = document.createElement('tr');
+    values.forEach((value, i) => {
+      const cell = document.createElement(i === 0 ? 'th' : 'td');
+      if (i === 0) cell.scope = 'row';
+      cell.textContent = value;
+      tr.appendChild(cell);
+    });
+    parent.appendChild(tr);
+  }
+  function renderTable(key, rows, grain, metric, arrival) {
+    const body = document.getElementById(key + 'Body');
+    const foot = document.getElementById(key + 'Foot');
+    body.replaceChildren(); foot.replaceChildren();
+    let connected = 0, selected = 0, turnup = 0;
+    rows.forEach(row => {
+      connected += row[2]; selected += row[metric]; turnup += row[arrival];
+      addRow(body, [label(row, grain), fmt(row[2]), fmt(row[metric]), fmt(row[arrival]), pct(row[arrival], row[metric])]);
+    });
+    addRow(foot, ['Total', fmt(connected), fmt(selected), fmt(turnup), pct(turnup, selected)]);
+    document.getElementById(key + 'Count').textContent = rows.length + ' ' + (grain === 'day' ? 'days' : grain === 'week' ? 'weeks' : 'months');
+  }
+  function render() {
+    const grain = filter.value, rows = data[grain];
+    document.querySelectorAll('.periodHead').forEach(el => el.textContent = names[grain]);
+    document.getElementById('periodNote').textContent = rows.length + ' ' + (grain === 'day' ? 'daily' : grain === 'week' ? 'weekly' : 'monthly') + ' periods · 1 Jul 2026–2 December 2026';
+    renderTable('confirmed', rows, grain, 3, 4);
+    renderTable('rescheduled', rows, grain, 5, 6);
+  }
+  filter.addEventListener('change', render);
+  render();
+})();
+</script>
+</body></html>
