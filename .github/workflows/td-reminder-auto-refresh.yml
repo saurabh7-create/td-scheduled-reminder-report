@@ -21,7 +21,7 @@ jobs:
       AUTO_REFRESH_BUNDLE_B64: ${{ secrets.AUTO_REFRESH_BUNDLE_B64 }}
       SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
       SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-      SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+      SNOWFLAKE_PAT: ${{ secrets.SNOWFLAKE_PAT }}
       SNOWFLAKE_WAREHOUSE: ${{ secrets.SNOWFLAKE_WAREHOUSE }}
       SNOWFLAKE_DB: ${{ secrets.SNOWFLAKE_DB }}
       SNOWFLAKE_ROLE: ${{ secrets.SNOWFLAKE_ROLE }}
@@ -34,7 +34,7 @@ jobs:
         shell: bash
         run: |
           missing=0
-          for name in AUTO_REFRESH_BUNDLE_B64 SNOWFLAKE_ACCOUNT SNOWFLAKE_USER SNOWFLAKE_PASSWORD SNOWFLAKE_WAREHOUSE SNOWFLAKE_DB SNOWFLAKE_ROLE; do
+          for name in AUTO_REFRESH_BUNDLE_B64 SNOWFLAKE_ACCOUNT SNOWFLAKE_USER SNOWFLAKE_PAT SNOWFLAKE_WAREHOUSE SNOWFLAKE_DB SNOWFLAKE_ROLE; do
             if [ -z "${!name}" ]; then echo "Missing Actions Secret: ${name}"; missing=1; fi
           done
           if [ "$missing" -eq 1 ]; then
