@@ -1,0 +1,83 @@
+name: TD Scheduled Reminder auto-refresh
+
+on:
+  schedule:
+    # 09:00 Asia/Kolkata (IST) = 03:30 UTC.
+    - cron: '30 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: td-scheduled-reminder-report-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      AUTO_REFRESH_BUNDLE_B64: ${{ secrets.AUTO_REFRESH_BUNDLE_B64 }}
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+      SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+      SNOWFLAKE_WAREHOUSE: ${{ secrets.SNOWFLAKE_WAREHOUSE }}
+      SNOWFLAKE_DB: ${{ secrets.SNOWFLAKE_DB }}
+      SNOWFLAKE_ROLE: ${{ secrets.SNOWFLAKE_ROLE }}
+    steps:
+      - name: Check out report source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-auto-refresh.txt
+
+      - name: Install Snowflake connector
+        run: python -m pip install -r requirements-auto-refresh.txt
+
+      - name: Unpack private refresh bundle from Actions Secret
+        shell: bash
+        run: |
+          test -n "$AUTO_REFRESH_BUNDLE_B64" || { echo "Missing AUTO_REFRESH_BUNDLE_B64 Actions Secret." >&2; exit 1; }
+          python - <<'PY'
+          import base64, io, os, zipfile
+          from pathlib import Path
+          bundle = zipfile.ZipFile(io.BytesIO(base64.b64decode(os.environ["AUTO_REFRESH_BUNDLE_B64"], validate=True)))
+          expected = {"auto_refresh.py", "build_report.py", "report_ui_v2.js", "verify_report.js"}
+          if set(bundle.namelist()) != expected:
+              raise SystemExit("Private refresh bundle contents did not match the expected source files.")
+          for name in expected:
+              Path(name).write_bytes(bundle.read(name))
+          PY
+
+      - name: Pull full report data in bounded windows
+        run: python auto_refresh.py
+
+      - name: Remove private refresher from runner workspace
+        if: always()
+        run: rm -f auto_refresh.py build_report.py report_ui_v2.js verify_report.js summary_aggregates.json customer_aggregates.json turnup_aggregates.json agent_unique_aggregates.json cancelled_after_scheduling_aggregates.json
+
+      - name: Build dashboard HTML
+        run: python build_report.py
+
+      - name: Verify report and check for customer identifiers
+        run: node verify_report.js
+
+      - name: Copy verified dashboard to Pages root
+        run: cp dist/index.html index.html
+
+      - name: Publish to the existing Pages link
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "Verified report is unchanged; no commit is needed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- index.html
+          git commit -m "Automated TD reminder refresh through previous day"
+          git push origin HEAD:main
