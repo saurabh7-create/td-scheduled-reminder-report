@@ -22,13 +22,13 @@ tbody tr:hover{background:#f6faf9}tbody tr:last-child th,tbody tr:last-child td{
 @media(max-width:800px){.wrap{padding:18px 12px 40px}header{padding:25px 18px}.kpis{grid-template-columns:1fr}}
 @media print{body{background:#fff}header{background:#fff;color:var(--ink)}.panel,.kpi{box-shadow:none;break-inside:avoid}.table-wrap{max-height:none;overflow:visible}}
 </style></head><body>
-<header><div class="eyebrow">Cars24 · Calling operations</div><h1>TD Scheduled Reminder</h1><p>Last Updated: 29 Dec 2026, 01:51 PM India Standard Time | Auto-Refreshed from Snowflake</p><p>Call and lead data through 28 December 2026. Customer-level and hub turn-up data through 28 December 2026.</p></header>
+<header><div class="eyebrow">Cars24 · Calling operations</div><h1>TD Scheduled Reminder</h1><p>Last Updated: 29 Dec 2026, 02:04 PM India Standard Time | Auto-Refreshed from Snowflake</p><p>Call and lead data through 28 December 2026. Customer-level and hub turn-up data through 28 December 2026.</p></header>
 <main class="wrap">
 <div class="filterbar"><label for="metricLevel">Metric level</label><select id="metricLevel" aria-label="Metric level"><option value="customer" selected>Customer Level (Unique)</option><option value="call">Call Level (Attempts)</option></select><label for="grain">View by</label><select id="grain" aria-label="Reporting period"><option value="day">Day</option><option value="week" selected>Week</option><option value="month">Month</option></select><label for="startDate">Date range</label><input id="startDate" type="date" min="2026-07-01" max="2026-12-28" value="2026-07-01"><span>to</span><input id="endDate" type="date" min="2026-07-01" max="2026-12-28" value="2026-12-28"><p class="sub" id="periodNote"></p></div>
 <p class="sub" id="metricNote"></p><p class="sub">Main performance tables use Dubai local call dates. Weeks start Monday. The reminder lead outcomes and reason sections below remain distinct lead-cohort analyses.</p>
 <section class="panel"><div class="section-head"><div><h2>TD Confirmed</h2><p class="sub">Disposition = TD Confirmed and Sub-Disposition = TD Confirmed. Turn-up = subsequent linked hub check-in.</p></div><span class="tag" id="confirmedCount"></span></div><div class="table-wrap"><table><thead><tr><th class="periodHead">Week</th><th class="attemptHead">Unique Customers Called</th><th class="connectedHead">Unique Customers Connected</th><th>Total Connected %</th><th class="confirmedHead">Unique TD Confirmed</th><th>Total TD Confirmed %</th><th class="turnupHead">Unique Customers Turned Up</th><th>Turn-up %</th></tr></thead><tbody id="confirmedBody"></tbody><tfoot id="confirmedFoot"></tfoot></table></div></section>
 <section class="panel"><div class="section-head"><div><h2>TD Rescheduled</h2><p class="sub">Disposition = TD Confirmed and Sub-Disposition = TD Rescheduled.</p></div><span class="tag" id="rescheduledCount"></span></div><div class="table-wrap"><table><thead><tr><th class="periodHead">Week</th><th class="attemptHead">Unique Customers Called</th><th class="connectedHead">Unique Customers Connected</th><th>Total Connected %</th><th class="rescheduledHead">Unique TD Rescheduled</th><th>Total TD Rescheduled %</th><th class="turnupHead">Unique Customers Turned Up</th><th>Turn-up %</th></tr></thead><tbody id="rescheduledBody"></tbody><tfoot id="rescheduledFoot"></tfoot></table></div></section>
-<section class="panel"><div class="section-head"><div><h2>Agent-wise performance</h2><p class="sub">The date range defaults to the top date range; you can choose any dates for this table. Uses the metric-level toggle. Unique customers are deduplicated within each agent; a customer reached by two agents appears under each.</p></div><div class="reasonbar"><label for="agentFrom">Date range</label><input id="agentFrom" type="date" min="2026-07-01" max="2026-12-28" value="2026-07-01"><span>to</span><input id="agentTo" type="date" min="2026-07-01" max="2026-12-28" value="2026-12-28"><span class="tag" id="agentCount"></span></div></div><p class="sub">Scroll horizontally to see all columns, including turn-up.</p><div class="table-wrap"><table id="agentTable"><thead><tr><th>Agent Name / Source ID</th><th class="agentAttemptHead">Unique Customers Called</th><th class="agentConnectedHead">Unique Customers Connected</th><th>Connected %</th><th class="agentConfirmedHead">Unique TD Confirmed</th><th class="agentRescheduledHead">Unique TD Rescheduled</th><th>TD Confirmed %</th><th>Unique Customers Turned Up</th><th>Turned Up %</th></tr></thead><tbody id="agentBody"></tbody></table></div><p class="sub">Turned Up % = unique customers who checked in after a confirmed or rescheduled call ÷ unique customers confirmed or rescheduled. These two columns always show unique customers. GENESYS (system) and Unassigned are shown for reconciliation. Some low-volume agents have only an ID in the source and are displayed by that ID.</p></section>
+<section class="panel"><div class="section-head"><div><h2>Agent-wise performance</h2><p class="sub">The date range defaults to the top date range; you can choose any dates for this table. Uses the metric-level toggle. Unique customers are deduplicated within each agent; a customer reached by two agents appears under each.</p></div><div class="reasonbar"><label for="agentFrom">Date range</label><input id="agentFrom" type="date" min="2026-07-01" max="2026-12-28" value="2026-07-01"><span>to</span><input id="agentTo" type="date" min="2026-07-01" max="2026-12-28" value="2026-12-28"><label for="agentFilter">Agent</label><select id="agentFilter" aria-label="Filter by agent name"></select><span class="tag" id="agentCount"></span></div></div><p class="sub">Scroll horizontally to see all columns, including turn-up.</p><div class="table-wrap"><table id="agentTable"><thead><tr><th>Agent Name / Source ID</th><th class="agentAttemptHead">Unique Customers Called</th><th class="agentConnectedHead">Unique Customers Connected</th><th>Connected %</th><th class="agentConfirmedHead">Unique TD Confirmed</th><th class="agentRescheduledHead">Unique TD Rescheduled</th><th>TD Confirmed %</th><th>Unique Customers Turned Up</th><th>Turned Up %</th></tr></thead><tbody id="agentBody"></tbody></table></div><p class="sub">Turned Up % = unique customers who checked in after a confirmed or rescheduled call ÷ unique customers confirmed or rescheduled. These two columns always show unique customers. Select All entries to include ID-only, GENESYS (system) and Unassigned rows for reconciliation.</p></section>
 <section class="panel"><div class="section-head"><div><h2>Reminder lead outcomes</h2><p class="sub">Distinct leads pushed in the period, grouped by Dubai local lead push date. A lead counts as confirmed or rescheduled if any connected call has the exact disposition and sub-disposition pair.</p></div><span class="tag" id="leadCount"></span></div><div class="table-wrap"><table><thead><tr><th class="periodHead">Week</th><th>Total Leads</th><th>Confirmed Coming</th><th>Rescheduled</th><th>Confirmed / Rescheduled</th><th>Confirmed / Rescheduled %</th><th>Remaining</th><th>Remaining %</th></tr></thead><tbody id="leadBody"></tbody><tfoot id="leadFoot"></tfoot></table></div></section>
 <div class="kpis"><div class="kpi"><span>Total reminder leads</span><strong id="allLeads"></strong><small>1 Jul 2026–28 December 2026</small></div><div class="kpi"><span>Confirmed coming / rescheduled</span><strong id="allSuccess"></strong><small id="allSuccessPct"></small></div><div class="kpi"><span>Remaining without confirmation</span><strong id="allRemaining"></strong><small id="allRemainingPct"></small></div></div>
 <section class="panel"><div class="section-head"><div><h2>Why remaining leads did not confirm</h2><p class="sub">Distinct pushed leads with no strict confirmation or reschedule, categorized by latest recorded call disposition. This lead-level view has its own period and date controls.</p></div></div>
@@ -65,6 +65,7 @@ tbody tr:hover{background:#f6faf9}tbody tr:last-child th,tbody tr:last-child td{
   const grain = document.getElementById('grain');
   const startDate = document.getElementById('startDate'), endDate = document.getElementById('endDate');
   const agentFrom = document.getElementById('agentFrom'), agentTo = document.getElementById('agentTo');
+  const agentFilter = document.getElementById('agentFilter');
   const reasonGrain = document.getElementById('reasonGrain'), reasonMonth = document.getElementById('reasonMonth');
   const reasonFrom = document.getElementById('reasonFrom'), reasonTo = document.getElementById('reasonTo');
   const fmt = n => Number(n).toLocaleString('en-US');
@@ -169,6 +170,17 @@ tbody tr:hover{background:#f6faf9}tbody tr:last-child th,tbody tr:last-child td{
     agentFrom.value = startDate.value;
     agentTo.value = endDate.value;
   }
+  function isNamedAgent(source) {
+    return source !== '<UNASSIGNED>' && source !== 'GENESYS' &&
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(source);
+  }
+  function populateAgentFilter() {
+    const add = (value, label) => { const option = document.createElement('option'); option.value = value; option.textContent = label; agentFilter.appendChild(option); };
+    add('named', 'Named agents');
+    add('all', 'All entries (including IDs and system)');
+    c.agents.forEach((source, i) => { if (isNamedAgent(source)) add('agent:' + i, source); });
+    agentFilter.value = 'named';
+  }
   function renderAgents() {
     const first = dateIndex.get(agentFrom.value), last = dateIndex.get(agentTo.value);
     const sums = c.agents.map(() => [0, 0, 0, 0]);
@@ -180,6 +192,8 @@ tbody tr:hover{background:#f6faf9}tbody tr:last-child th,tbody tr:last-child td{
     const body = document.getElementById('agentBody'); body.replaceChildren(); let visible = 0;
     sums.forEach(([attempted, connected, confirmed, rescheduled], i) => {
       if (!attempted) return;
+      if (agentFilter.value === 'named' && !isNamedAgent(c.agents[i])) return;
+      if (agentFilter.value.startsWith('agent:') && agentFilter.value !== 'agent:' + i) return;
       visible++;
       if (metricLevel.value === 'customer') {
         attempted = c.unique_agent_called[i][first][last - first];
@@ -190,7 +204,7 @@ tbody tr:hover{background:#f6faf9}tbody tr:last-child th,tbody tr:last-child td{
       const [eligible, turnedUp] = c.unique_agent_turnup[i][first][last - first];
       addRow(body, [name, fmt(attempted), fmt(connected), pct(connected, attempted), fmt(confirmed), fmt(rescheduled), pct(confirmed, connected), fmt(turnedUp), pct(turnedUp, eligible)]);
     });
-    document.getElementById('agentCount').textContent = visible + ' agent / system rows';
+    document.getElementById('agentCount').textContent = visible + ' rows';
   }
   function populateReasonMonths() {
     const all = document.createElement('option'); all.value = 'all'; all.textContent = 'All months'; reasonMonth.appendChild(all);
@@ -257,6 +271,7 @@ tbody tr:hover{background:#f6faf9}tbody tr:last-child th,tbody tr:last-child td{
     if (agentTo.value < agentFrom.value) agentFrom.value = agentTo.value;
     renderAgents();
   });
+  agentFilter.addEventListener('change', renderAgents);
   reasonGrain.addEventListener('change', renderReasons);
   reasonMonth.addEventListener('change', () => {
     if (reasonMonth.value === 'all') { reasonFrom.value = dates[0]; reasonTo.value = dates.at(-1); }
@@ -268,7 +283,7 @@ tbody tr:hover{background:#f6faf9}tbody tr:last-child th,tbody tr:last-child td{
   });
   reasonFrom.addEventListener('change', () => { if (reasonFrom.value > reasonTo.value) reasonTo.value = reasonFrom.value; reasonMonth.value = 'all'; renderReasons(); });
   reasonTo.addEventListener('change', () => { if (reasonTo.value < reasonFrom.value) reasonFrom.value = reasonTo.value; reasonMonth.value = 'all'; renderReasons(); });
-  syncAgentDates(); populateReasonMonths(); render(); renderReasons();
+  syncAgentDates(); populateAgentFilter(); populateReasonMonths(); render(); renderReasons();
 })();
 
 </script></body></html>
